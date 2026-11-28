@@ -1,6 +1,6 @@
-import { Globe } from 'lucide-react';
 import { ASSETS, CONTACT_INFO } from '../data/content';
 import { Language, PageId, ServiceCategory, SiteContent } from '../types';
+import { LanguageDropdown } from './LanguageDropdown';
 
 interface FooterProps {
   language: Language;
@@ -16,7 +16,7 @@ export function Footer({
   content,
 }: FooterProps) {
   const { footer, nav } = content;
-  const localizedAddress = language === 'fr' ? CONTACT_INFO.addressFr : CONTACT_INFO.addressEn;
+  const localizedAddress = CONTACT_INFO.addressByLang[language];
 
   return (
     <footer className="bg-[#0B1221] text-slate-300 border-t border-slate-800/80">
@@ -126,30 +126,14 @@ export function Footer({
           <p>{footer.copyright}</p>
 
           <div className="flex items-center gap-3">
-            <Globe className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
             <span className="text-slate-500">{footer.languageLabel}:</span>
-            <button
-              type="button"
-              onClick={() => onToggleLanguage('en')}
-              className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                language === 'en'
-                  ? 'text-white font-semibold bg-slate-800'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => onToggleLanguage('fr')}
-              className={`px-2 py-1 rounded transition-colors cursor-pointer ${
-                language === 'fr'
-                  ? 'text-white font-semibold bg-slate-800'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Français
-            </button>
+            <LanguageDropdown
+              language={language}
+              onChange={onToggleLanguage}
+              ariaLabel={nav.switchLanguageLabel}
+              variant="dark"
+              direction="up"
+            />
           </div>
         </div>
       </div>

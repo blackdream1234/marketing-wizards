@@ -1,4 +1,10 @@
-export type Language = 'en' | 'fr';
+export type Language = 'en' | 'fr' | 'es' | 'it' | 'nl' | 'de';
+
+export interface LanguageOption {
+  code: Language;
+  shortLabel: string;
+  nativeName: string;
+}
 
 export type PageId = 'home' | 'services' | 'portfolio' | 'about' | 'blog' | 'contact';
 
@@ -45,7 +51,6 @@ export interface PortfolioItem {
   industry: string;
   category: Exclude<PortfolioCategory, 'all'>;
   categoryLabel: string;
-  year: string;
   platform: string;
   metric: string;
   summary: string;

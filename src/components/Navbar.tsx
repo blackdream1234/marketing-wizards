@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Globe, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { ASSETS } from '../data/content';
 import { Language, PageId, SiteContent } from '../types';
+import { LanguageDropdown } from './LanguageDropdown';
 
 interface NavbarProps {
   language: Language;
@@ -91,25 +92,15 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Zone 3: Language toggle + Primary CTA */}
-          <div className="hidden md:flex items-center gap-5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onToggleLanguage(language === 'en' ? 'fr' : 'en')}
-              aria-label={content.switchLanguageLabel}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0B1221] transition-colors whitespace-nowrap shrink-0 py-2 px-1 cursor-pointer"
-            >
-              <Globe className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-              <span className={language === 'en' ? 'text-[#0B1221] font-semibold' : 'text-slate-400'}>
-                EN
-              </span>
-              <span aria-hidden="true" className="text-slate-300">
-                /
-              </span>
-              <span className={language === 'fr' ? 'text-[#0B1221] font-semibold' : 'text-slate-400'}>
-                FR
-              </span>
-            </button>
+          {/* Zone 3: Compact Language dropdown + Primary CTA */}
+          <div className="hidden md:flex items-center gap-4 shrink-0">
+            <LanguageDropdown
+              language={language}
+              onChange={onToggleLanguage}
+              ariaLabel={content.switchLanguageLabel}
+              variant="light"
+              direction="down"
+            />
 
             <button
               type="button"
@@ -121,16 +112,14 @@ export function Navbar({
           </div>
 
           {/* Mobile controls */}
-          <div className="flex md:hidden items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onToggleLanguage(language === 'en' ? 'fr' : 'en')}
-              aria-label={content.switchLanguageLabel}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 px-2.5 py-2 min-h-[44px] whitespace-nowrap cursor-pointer"
-            >
-              <Globe className="w-3.5 h-3.5 text-slate-500" aria-hidden="true" />
-              <span>{language === 'en' ? 'FR' : 'EN'}</span>
-            </button>
+          <div className="flex md:hidden items-center gap-2 shrink-0">
+            <LanguageDropdown
+              language={language}
+              onChange={onToggleLanguage}
+              ariaLabel={content.switchLanguageLabel}
+              variant="light"
+              direction="down"
+            />
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}

@@ -92,10 +92,8 @@ export function PortfolioModal({
         <div className="lg:w-2/5 flex flex-col max-h-[45vh] lg:max-h-[90vh] overflow-y-auto p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4 mb-6">
             <div>
-              <div className="text-xs text-slate-500 mb-2 flex items-center gap-2 flex-wrap">
+              <div className="text-xs text-slate-500 mb-2">
                 <span>{project.industry}</span>
-                <span aria-hidden="true">·</span>
-                <span>{project.year}</span>
               </div>
               <h2
                 id="portfolio-modal-title"

@@ -1,40 +1,11 @@
 import { Language, SiteContent } from '../types';
+import { ASSETS, CONTACT_INFO, LANGUAGE_OPTIONS } from './shared';
+import { esContent } from './locales/es';
+import { itContent } from './locales/it';
+import { nlContent } from './locales/nl';
+import { deContent } from './locales/de';
 
-export const ASSETS = {
-  logoNavy: '/assets/aistudio/mw-logo-navy.png',
-  logoWhite: '/assets/aistudio/mw-logo-white.png',
-  heroStudio: '/assets/aistudio/WebsiteDesign-Header_daae7c3f.webp',
-  wireframeDesk: '/assets/aistudio/pexels-picjumbo-com-55570-196644-1536x1024-1_1ef97322.webp',
-  webflowWorkspace: '/assets/aistudio/webflow-services_4f6c0ce5.webp',
-  ecommerceMockup: '/assets/aistudio/wix-design_fa87afd3.webp',
-  staticDesign: '/assets/aistudio/static-website-design-use_90f095cd.webp',
-  dynamicDesign: '/assets/aistudio/Dynamic-Website-Design_99ff040f.webp',
-  wordpressDesign: '/assets/aistudio/wordpress-website-design_1a843b92.jpg',
-  portfolio: {
-    luxuryDesign: '/src/assets/images/luxury_design_showcase_1795793245575.jpg',
-    fisaBv: '/src/assets/images/fisa_bv_showcase_1795793249381.jpg',
-    trussHaus: '/assets/aistudio/38_cd8695cb.webp',
-    enueke: '/assets/aistudio/44_8b5af6f1.webp',
-    garrettField: '/assets/aistudio/32_99cb5462.webp',
-    goldenberry: '/assets/aistudio/31_762f2fcf.webp',
-    sharlasLaw: '/assets/aistudio/43_7bea9776.webp',
-    cultAesthetics: '/assets/aistudio/33_9b2eb924.webp',
-    allisonVilla: '/assets/aistudio/35_11100fa8.webp',
-    torrenFoot: '/assets/aistudio/41_e3766967.webp',
-    whyOhWhy: '/assets/aistudio/42_5c19d33f.webp',
-  },
-};
-
-export const CONTACT_INFO = {
-  email: 'info@marketingwizards.ma',
-  phone: '+212 661 40 37 38',
-  phoneHref: 'tel:+212661403738',
-  addressEn:
-    'Avenue Moulay Ismail, Résidence Volubilis, Bloc C, 1er Étage, N° 53, Province of Tanger-Assilah, Tanger-Médina, Morocco',
-  addressFr:
-    'Avenue Moulay Ismail, Résidence Volubilis, Bloc C, 1er Étage, N° 53, Province de Tanger-Assilah, Tanger-Médina, Maroc',
-  ice: '003678706000028',
-};
+export { ASSETS, CONTACT_INFO, LANGUAGE_OPTIONS };
 
 export const CONTENT: Record<Language, SiteContent> = {
   en: {
@@ -49,10 +20,10 @@ export const CONTENT: Record<Language, SiteContent> = {
       skipToContent: 'Skip to main content',
       menuLabel: 'Open navigation menu',
       closeMenuLabel: 'Close navigation menu',
-      switchLanguageLabel: 'Switch language to French',
+      switchLanguageLabel: 'Select language',
     },
     hero: {
-      kicker: 'Tangier, Morocco · Global English & French Delivery',
+      kicker: 'Tangier, Morocco · Global Delivery in 6 Languages',
       headline: 'Websites and search strategies engineered for measurable growth.',
       subheadline:
         'MarketingWizards builds fast, conversion-focused websites, technical SEO architectures, and multi-market digital campaigns for ambitious businesses across North America, Europe, and worldwide.',
@@ -76,9 +47,9 @@ export const CONTENT: Record<Language, SiteContent> = {
           context: 'Measured across SEO retainers over 6 months',
         },
         {
-          value: 'EN / FR',
-          label: 'Bilingual Architecture',
-          context: 'Native localization for global accessibility',
+          value: '6',
+          label: 'Languages Supported',
+          context: 'EN · FR · ES · IT · NL · DE',
         },
       ],
     },
@@ -459,7 +430,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Interior Architecture, Custom Furniture & Kitchens',
           category: 'branding',
           categoryLabel: 'Brand & Editorial',
-          year: '2025',
           platform: 'Multilingual Web, SEO & Brand Campaigns',
           metric: '+155% Qualified Showroom Inquiries in 6 Months',
           summary:
@@ -486,7 +456,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Transport, Logistics & Administrative Staffing',
           category: 'multilingual',
           categoryLabel: 'Multilingual',
-          year: '2025',
           platform: 'Custom Web, SEO & Recruitment Campaigns',
           metric: '+128% Qualified Employer & Candidate Leads',
           summary:
@@ -513,7 +482,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Architecture & Interior Design',
           category: 'web',
           categoryLabel: 'Web Design',
-          year: '2025',
           platform: 'Custom Responsive Web',
           metric: '+84% Private Project Inquiries in 4 Months',
           summary:
@@ -533,7 +501,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Education & Youth Nonprofit',
           category: 'multilingual',
           categoryLabel: 'Multilingual',
-          year: '2025',
           platform: 'Bilingual FR / EN Web Platform',
           metric: '+112% International Partner Applications',
           summary:
@@ -553,7 +520,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Agri-Food Export & Traceability',
           category: 'multilingual',
           categoryLabel: 'Multilingual',
-          year: '2025',
           platform: 'WordPress Multilingual',
           metric: '+95% B2B Importer Inquiries',
           summary:
@@ -573,7 +539,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Luxury Event Venue & Polo Estate',
           category: 'branding',
           categoryLabel: 'Brand & Editorial',
-          year: '2025',
           platform: 'Squarespace Custom',
           metric: '3.2x Private Venue Tour Bookings',
           summary:
@@ -592,7 +557,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Entertainment & IP Legal Practice',
           category: 'branding',
           categoryLabel: 'Brand & Editorial',
-          year: '2025',
           platform: 'WordPress Custom Theme',
           metric: '+76% Scheduled Legal Consultations',
           summary:
@@ -611,7 +575,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Medical Aesthetics & Live Events',
           category: 'ecommerce',
           categoryLabel: 'E-Commerce',
-          year: '2025',
           platform: 'Shopify & Event Ticketing',
           metric: 'Sold-Out Conference Cohorts in 3 Weeks',
           summary:
@@ -630,7 +593,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Coaching, Podcast & Digital Programs',
           category: 'branding',
           categoryLabel: 'Brand & Editorial',
-          year: '2025',
           platform: 'Custom CMS & Quiz Funnel',
           metric: '+120% Program Waitlist Signups',
           summary:
@@ -649,7 +611,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Music & Live Entertainment',
           category: 'ecommerce',
           categoryLabel: 'E-Commerce',
-          year: '2025',
           platform: 'Custom Web & Seated Ticketing',
           metric: '+58% Direct Fan List Conversions',
           summary:
@@ -668,7 +629,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Broadcast & Film Composition',
           category: 'web',
           categoryLabel: 'Web Design',
-          year: '2025',
           platform: 'Custom Portfolio CMS',
           metric: 'Sub-1.2s Media Archive Load Time',
           summary:
@@ -842,7 +802,7 @@ export const CONTENT: Record<Language, SiteContent> = {
       kicker: 'Get in Touch',
       heading: 'Tell us about your project and growth goals.',
       subheading:
-        'Share a few details below and a senior strategist will reply within one business day—in English or French—with initial observations and next steps.',
+        'Share a few details below and a senior strategist will reply within one business day—in your preferred language—with initial observations and next steps.',
       directHeading: 'Direct Channels',
       emailLabel: 'Email',
       phoneLabel: 'Phone',
@@ -850,7 +810,7 @@ export const CONTENT: Record<Language, SiteContent> = {
       hoursLabel: 'Response Time',
       hoursValue: 'Within 1 business day (Mon–Fri, WET / CET)',
       languagesLabel: 'Consultation Languages',
-      languagesValue: 'English & Français',
+      languagesValue: 'EN · FR · ES · IT · NL · DE',
       formHeading: 'Request a Project Quote',
       fields: {
         name: 'Full Name',
@@ -931,10 +891,10 @@ export const CONTENT: Record<Language, SiteContent> = {
       skipToContent: 'Aller au contenu principal',
       menuLabel: 'Ouvrir le menu de navigation',
       closeMenuLabel: 'Fermer le menu de navigation',
-      switchLanguageLabel: 'Passer le site en anglais',
+      switchLanguageLabel: 'Choisir la langue',
     },
     hero: {
-      kicker: 'Tanger, Maroc · Accompagnement International Français & Anglais',
+      kicker: 'Tanger, Maroc · Accompagnement International en 6 Langues',
       headline: 'Des sites web et stratégies SEO conçus pour une croissance mesurable.',
       subheadline:
         'MarketingWizards conçoit des sites rapides orientés conversion, des architectures SEO techniques et des campagnes digitales multi-marchés pour les entreprises ambitieuses en Amérique du Nord, en Europe et à l’international.',
@@ -958,9 +918,9 @@ export const CONTENT: Record<Language, SiteContent> = {
           context: 'Moyenne mesurée sur 6 mois de suivi SEO',
         },
         {
-          value: 'FR / EN',
-          label: 'Architecture bilingue',
-          context: 'Localisation native et accessibilité globale',
+          value: '6',
+          label: 'Langues supportées',
+          context: 'EN · FR · ES · IT · NL · DE',
         },
       ],
     },
@@ -1341,7 +1301,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Architecture d’Intérieur, Ameublement & Cuisines',
           category: 'branding',
           categoryLabel: 'Marque & Éditorial',
-          year: '2025',
           platform: 'Site Multilingue, SEO & Campagnes de Marque',
           metric: '+155% de demandes showroom qualifiées en 6 mois',
           summary:
@@ -1368,7 +1327,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Recrutement Transport, Logistique & Administratif',
           category: 'multilingual',
           categoryLabel: 'Multilingue',
-          year: '2025',
           platform: 'Site Sur Mesure, SEO & Campagnes Recrutement',
           metric: '+128% de leads employeurs et candidats qualifiés',
           summary:
@@ -1395,7 +1353,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Architecture & Design Intérieur',
           category: 'web',
           categoryLabel: 'Design Web',
-          year: '2025',
           platform: 'Site Web Sur Mesure',
           metric: '+84% de demandes de projets privés en 4 mois',
           summary:
@@ -1415,7 +1372,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Éducation & ONG Jeunesse',
           category: 'multilingual',
           categoryLabel: 'Multilingue',
-          year: '2025',
           platform: 'Plateforme Bilingue FR / EN',
           metric: '+112% de candidatures partenaires internationaux',
           summary:
@@ -1435,7 +1391,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Export Agroalimentaire & Traçabilité',
           category: 'multilingual',
           categoryLabel: 'Multilingue',
-          year: '2025',
           platform: 'WordPress Multilingue',
           metric: '+95% de demandes d’importateurs B2B',
           summary:
@@ -1455,7 +1410,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Domaine Événementiel & Polo',
           category: 'branding',
           categoryLabel: 'Marque & Éditorial',
-          year: '2025',
           platform: 'Squarespace Sur Mesure',
           metric: '3,2x plus de visites privées réservées',
           summary:
@@ -1474,7 +1428,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Cabinet Juridique IP & Créateurs',
           category: 'branding',
           categoryLabel: 'Marque & Éditorial',
-          year: '2025',
           platform: 'Thème WordPress Sur Mesure',
           metric: '+76% de consultations juridiques planifiées',
           summary:
@@ -1493,7 +1446,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Médecine Esthétique & Conférences',
           category: 'ecommerce',
           categoryLabel: 'E-Commerce',
-          year: '2025',
           platform: 'Shopify & Billetterie',
           metric: 'Éditions complètes en 3 semaines',
           summary:
@@ -1512,7 +1464,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Coaching, Podcast & Formations',
           category: 'branding',
           categoryLabel: 'Marque & Éditorial',
-          year: '2025',
           platform: 'CMS Sur Mesure & Quiz',
           metric: '+120% d’inscriptions liste d’attente',
           summary:
@@ -1531,7 +1482,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Musique & Spectacle Vivant',
           category: 'ecommerce',
           categoryLabel: 'E-Commerce',
-          year: '2025',
           platform: 'Web Sur Mesure & Billetterie Seated',
           metric: '+58% de conversions liste fans',
           summary:
@@ -1550,7 +1500,6 @@ export const CONTENT: Record<Language, SiteContent> = {
           industry: 'Composition Musicale & TV',
           category: 'web',
           categoryLabel: 'Design Web',
-          year: '2025',
           platform: 'CMS Portfolio Sur Mesure',
           metric: 'Chargement archive média sous 1,2s',
           summary:
@@ -1724,7 +1673,7 @@ export const CONTENT: Record<Language, SiteContent> = {
       kicker: 'Contactez-nous',
       heading: 'Parlez-nous de votre projet et de vos objectifs de croissance.',
       subheading:
-        'Partagez quelques éléments ci-dessous : un stratège senior vous répondra sous un jour ouvré — en français ou en anglais — avec de premières recommandations concrètes.',
+        'Partagez quelques éléments ci-dessous : un stratège senior vous répondra sous un jour ouvré — dans la langue de votre choix — avec de premières recommandations concrètes.',
       directHeading: 'Coordonnées Directes',
       emailLabel: 'E-mail',
       phoneLabel: 'Téléphone',
@@ -1732,7 +1681,7 @@ export const CONTENT: Record<Language, SiteContent> = {
       hoursLabel: 'Délai de réponse',
       hoursValue: 'Sous 1 jour ouvré (Lun–Ven, WET / CET)',
       languagesLabel: 'Langues de consultation',
-      languagesValue: 'Français & English',
+      languagesValue: 'EN · FR · ES · IT · NL · DE',
       formHeading: 'Demander un Devis',
       fields: {
         name: 'Nom complet',
@@ -1800,4 +1749,8 @@ export const CONTENT: Record<Language, SiteContent> = {
       copyright: '© 2026 MarketingWizards. Tous droits réservés.',
     },
   },
+  es: esContent,
+  it: itContent,
+  nl: nlContent,
+  de: deContent,
 };

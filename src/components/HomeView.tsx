@@ -288,10 +288,8 @@ export function HomeView({
                     />
                   </div>
                   <div className="p-6 pb-4 flex flex-col flex-1">
-                    <div className="text-xs text-slate-500 mb-2 flex items-center gap-2 flex-wrap">
+                    <div className="text-xs text-slate-500 mb-2">
                       <span>{project.industry}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.year}</span>
                     </div>
                     <h3 className="text-xl font-bold tracking-tight text-[#0B1221] group-hover:text-[#1D4ED8] transition-colors mb-2">
                       {project.title}

@@ -94,8 +94,6 @@ export function PortfolioView({ content, onSelectProject }: PortfolioViewProps) 
                       <span>{project.categoryLabel}</span>
                       <span aria-hidden="true">·</span>
                       <span>{project.platform}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{project.year}</span>
                     </div>
                     <h2 className="text-xl font-bold tracking-tight text-[#0B1221] group-hover:text-[#1D4ED8] transition-colors mb-2">
                       {project.title}

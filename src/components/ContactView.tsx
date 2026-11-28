@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
 import { CONTACT_INFO } from '../data/content';
 import { Language, SiteContent } from '../types';
@@ -29,7 +29,7 @@ interface FormErrors {
 export function ContactView({ language, content, prefilledSubject }: ContactViewProps) {
   const { contactPage } = content;
   const { fields, errors: errorLabels, success } = contactPage;
-  const localizedAddress = language === 'fr' ? CONTACT_INFO.addressFr : CONTACT_INFO.addressEn;
+  const localizedAddress = CONTACT_INFO.addressByLang[language];
 
   const [form, setForm] = useState<FormState>({
     name: '',
@@ -44,18 +44,33 @@ export function ContactView({ language, content, prefilledSubject }: ContactView
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<FormState | null>(null);
   const [deliveryMode, setDeliveryMode] = useState<'sent' | 'mailto-fallback'>('sent');
+  const prevServiceOptionsRef = useRef<string[]>(fields.serviceOptions);
+  const prevSourceOptionsRef = useRef<string[]>(fields.sourceOptions);
 
-  // Sync default select values when language switches
+  // Preserve selected dropdown index when switching languages
   useEffect(() => {
-    setForm((prev) => ({
-      ...prev,
-      service: fields.serviceOptions.includes(prev.service)
-        ? prev.service
-        : fields.serviceOptions[0],
-      source: fields.sourceOptions.includes(prev.source)
-        ? prev.source
-        : fields.sourceOptions[0],
-    }));
+    const prevServiceOptions = prevServiceOptionsRef.current;
+    const prevSourceOptions = prevSourceOptionsRef.current;
+
+    setForm((prev) => {
+      const prevServiceIdx = prevServiceOptions.indexOf(prev.service);
+      const prevSourceIdx = prevSourceOptions.indexOf(prev.source);
+
+      return {
+        ...prev,
+        service: fields.serviceOptions.includes(prev.service)
+          ? prev.service
+          : fields.serviceOptions[prevServiceIdx >= 0 ? prevServiceIdx : 0] ||
+            fields.serviceOptions[0],
+        source: fields.sourceOptions.includes(prev.source)
+          ? prev.source
+          : fields.sourceOptions[prevSourceIdx >= 0 ? prevSourceIdx : 0] ||
+            fields.sourceOptions[0],
+      };
+    });
+
+    prevServiceOptionsRef.current = fields.serviceOptions;
+    prevSourceOptionsRef.current = fields.sourceOptions;
   }, [fields.serviceOptions, fields.sourceOptions]);
 
   useEffect(() => {

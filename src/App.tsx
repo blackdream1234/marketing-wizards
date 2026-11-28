@@ -11,12 +11,27 @@ import { ServicesView } from './components/ServicesView';
 import { CONTENT } from './data/content';
 import { Language, PageId, PortfolioItem, ServiceCategory } from './types';
 
+const SUPPORTED_LANGUAGES: Language[] = ['en', 'fr', 'es', 'it', 'nl', 'de'];
+
+function isSupportedLanguage(value: string | null): value is Language {
+  return value !== null && SUPPORTED_LANGUAGES.includes(value as Language);
+}
+
 function getInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'en';
   try {
     const saved = window.localStorage.getItem('mw-lang');
-    if (saved === 'fr' || saved === 'en') return saved;
-    if (window.navigator.language.toLowerCase().startsWith('fr')) return 'fr';
+    if (isSupportedLanguage(saved)) return saved;
+
+    const browserLanguages =
+      window.navigator.languages && window.navigator.languages.length > 0
+        ? window.navigator.languages
+        : [window.navigator.language];
+
+    for (const locale of browserLanguages) {
+      const prefix = locale.toLowerCase().slice(0, 2);
+      if (isSupportedLanguage(prefix)) return prefix;
+    }
   } catch {
     // Ignore storage access restrictions
   }
